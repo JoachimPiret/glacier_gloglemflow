@@ -1,0 +1,15 @@
+rgiid : 'RGI60-11.01238'
+type: netcdf
+filename: input.nc
+coarsening:
+  boundary: trim
+  ratio: 1.0
+crop:
+  xmin: null
+  xmax: null
+  ymin: null
+  ymax: null
+icemask:
+  include: False
+  shapefile: icemask.shp 
+  invert: False

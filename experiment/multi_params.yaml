@@ -1,0 +1,53 @@
+# @package _global_
+
+hydra:
+  sweep:
+    dir: outputs/${processes.smb_from_dat.scenario}/
+    subdir: ${inputs.mylocal.rgiid}_${processes.time.start}_${processes.time.end}
+
+core:
+  url_data: https://www.dropbox.com/scl/fo/kd7dix5j1tm75nj941pvi/h?rlkey=q7jtmf9yn3a970cqygdwne25j&dl=0
+#  logging: True
+#  logging_level: 30
+
+defaults:
+  - /user/conf/processes@processes.smb_from_dat: smb_from_dat
+  - /user/conf/inputs@inputs.mylocal: mylocal
+
+  - override /inputs: 
+    - mylocal
+  - override /processes: 
+    - smb_from_dat
+    - iceflow
+    - time
+    - thk
+    - vert_flow
+    - particles
+  - override /outputs: 
+    - local
+
+  # - override /hydra/launcher: joblib # no error but does not seem to work compared to if you call it on the command line...
+  # experiment: params # can we make it work here?
+
+  # How to override help:
+  # - hydra/help: my_app_help
+  # - override hydra/help: my_app_help
+
+
+inputs:
+  mylocal:
+    rgiid: 'RGI60-11.01450'
+    filename: input.nc
+    coarsening:
+      ratio: 1
+
+processes:
+  smb_from_dat:
+    scenario: ssp585
+    dat_path: /home/icemaker/IGM_forward/igm_run/glacier_glogemflow/data/smb_elev_${processes.smb_from_dat.scenario}/belev_Alps_igm_
+    update_freq: 1.0
+  time:
+    start: 2000
+    end: 2100
+    save: 1.0
+ 
